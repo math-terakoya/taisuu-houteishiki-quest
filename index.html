@@ -383,7 +383,7 @@ sup.ex { font-size: 0.68em; vertical-align: 0.62em; line-height: 0; margin-left:
     <button class="start-btn" id="startBtn">▶ はじめる</button>
     <button class="how-btn" id="howBtn">？ あそびかた</button>
     <a class="how-btn link-btn" href="../taisuu-quest/#map">◀ 前半（書きかえ・計算）</a>
-    <a class="how-btn link-btn" href="../taisuu-kouhan-quest/#map">◀ 後半（底の変換・かけざん）</a>
+    <a class="how-btn link-btn" href="../taisuu-kouhan-quest/#map">◀ 後半（底の変換・かけ算）</a>
     <p class="sub" style="margin-top:20px;font-size:10px;">どの 章からでも、何回でも。<br>ぜんぶの 章を ★3 に すると さいごの 章</p>
     <p class="sub" style="margin-top:14px;font-size:9px;opacity:0.7;">© 2026 math-terakoya　CC BY-NC-SA 4.0</p>
   </div>
@@ -434,7 +434,7 @@ sup.ex { font-size: 0.68em; vertical-align: 0.62em; line-height: 0; margin-left:
     <button class="zukan-btn" id="zukanBtn">📖 モンスターずかん</button>
     <div id="chapterList"></div>
     <a class="how-btn link-btn" href="../taisuu-quest/#map">◀ 前半（書きかえ・計算）</a>
-    <a class="how-btn link-btn" href="../taisuu-kouhan-quest/#map">◀ 後半（底の変換・かけざん）</a>
+    <a class="how-btn link-btn" href="../taisuu-kouhan-quest/#map">◀ 後半（底の変換・かけ算）</a>
   </div>
 
   <div class="overlay hidden" id="zukanScreen">
@@ -758,7 +758,7 @@ function reasonLines(q) {
   }
   if (CH2.includes(m)) {
     if (m === 'mNum' || m === 'mNeg') add('右辺の 数 c は ' + lg('a', pw('a', 'c')) + ' と 書ける：' + qs(Q(q.c)) + ' ＝ ' + lg(aT(a), powA(a, q.c)));
-    if (m === 'mAdd') { add('底が 同じ log の たしざんは 真数の かけざん：' + lg(aT(a), prodT(q.L1, q.L2))); add('右辺は ' + q.c + ' ＝ ' + lg(aT(a), powA(a, q.c))); }
+    if (m === 'mAdd') { add('底が 同じ log の たし算は 真数の かけ算：' + lg(aT(a), prodT(q.L1, q.L2))); add('右辺は ' + q.c + ' ＝ ' + lg(aT(a), powA(a, q.c))); }
     if (m === 'mCoef') add('係数は 真数の 指数へ：' + pk(q.k) + lgL(a, q.L1) + ' ＝ ' + lg(aT(a), pw(simple(q.L1) ? 'x' : '(' + linT(q.L1) + ')', q.k)));
   }
   if (CH3.includes(m)) {
@@ -777,7 +777,7 @@ function hintLines(p) {
   if (m === 'sCoef') return ['係数を 移す 前の 真数を ぬき出して ＞ 0 に する'];
   if (CH1.includes(m)) return ['真数を ぜんぶ ぬき出して、それぞれ ＞ 0 に する', '（真数が 2つ なら 両方 みたす 範囲）'];
   if (m === 'mNum' || m === 'mNeg') return ['右辺の 数 c を ' + lg('a', pw('a', 'c')) + ' に 書きかえる', '（c が マイナスでも 同じ）'];
-  if (m === 'mAdd') return ['左辺の log の たしざんを 1つに まとめて、右辺を ' + lg('a', pw('a', 'c')) + ' に する'];
+  if (m === 'mAdd') return ['左辺の log の たし算を 1つに まとめて、右辺を ' + lg('a', pw('a', 'c')) + ' に する'];
   if (m === 'mCoef') return ['係数を 真数の 指数へ 移す', '（係数の ある 方の log だけ）'];
   if (m === 'kEq') return ['真数を 取り出して ＝ で 結ぶ 式に する'];
   if (m === 'kIneq') return ['底を 見て 不等号の 向きを 決める', 'それから 真数条件と 合わせる'];
@@ -871,14 +871,14 @@ const TYPE_TEXT = {
   eqIn: '真数は 0 より 大きい（等号は 入らない）', dir: '向きが 逆（真数 ＞ 0 を 解く）', zeroOnly: '真数条件は x ＞ 0 とは かぎらない（真数 ＞ 0 を 解く）',
   onlyOne: '真数は ぜんぶ 正（両方の 条件を 合わせる）', afterCoef: '真数条件は 係数を 移す 前の 式で 考える',
   noPow: '右辺の 数 c は ' + lg('a', pw('a', 'c')) + '（' + lg('a', 'c') + ' では ない）', swapPow: '底を c 乗（c を 底 乗 では ない）', signPow: '指数の 符号が 逆',
-  sumT: 'たしざんは 真数の かけざん（真数を たさない）', mulLog: 'log が 2つ のこって いる（1つの log に）', mulc: '係数は 真数の 指数へ（真数に かけない）',
+  sumT: 'たし算は 真数の かけ算（真数を たさない）', mulLog: 'log が 2つ のこって いる（1つの log に）', mulc: '係数は 真数の 指数へ（真数に かけない）',
   nocoef: '係数を わすれた', wrongSide: '係数の ある 方の 真数の 指数へ', mulPow: pw('a', 'c') + ' は a × c では ない（a を c 回 かける）', baseInv: '分数の 底は かっこごと 累乗',
   dirB: '底が 1 より 小さい ときだけ 不等号の 向きを 逆に', noCond: '真数条件と 合わせて いない', eqIn3: '等号の ある なしが ちがう',
   wrongPick: '真数条件を みたす 方を えらぶ', condOnly: '真数条件 だけ でなく 不等式の 解とも 合わせる', union: '合わせる のは 両方を みたす ところ（共通部分）',
   scatter: 'えらびかたが ばらばら',
 };
 const MASTER_TEXT = { eqIn: '等号は 入らない', dir: '範囲の 向き', zeroOnly: '真数 ＞ 0', onlyOne: '両方の 真数', afterCoef: '移す 前の 式', noPow: lg('a', pw('a', 'c')), swapPow: '底を c 乗', signPow: '指数の 符号',
-  sumT: '真数の かけざん', mulLog: '1つの log', mulc: '係数は 指数へ', nocoef: '係数', wrongSide: '係数の 場所', mulPow: '累乗', baseInv: '分数の 底', dirB: '不等号の 向き', noCond: '真数条件', eqIn3: '等号', wrongPick: '解の えらびかた',
+  sumT: '真数の かけ算', mulLog: '1つの log', mulc: '係数は 指数へ', nocoef: '係数', wrongSide: '係数の 場所', mulPow: '累乗', baseInv: '分数の 底', dirB: '不等号の 向き', noCond: '真数条件', eqIn3: '等号', wrongPick: '解の えらびかた',
   condOnly: '共通部分', union: '共通部分' };
 function describe(p, cls) { return cls.types.map(t => TYPE_TEXT[t]).join('、'); }
 function masterText(t) { return MASTER_TEXT[t]; }
